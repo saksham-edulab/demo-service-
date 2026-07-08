@@ -1,0 +1,46 @@
+[
+  {
+    "prn": "PRN2026001",
+    "uid": "U1001",
+    "name": "Aarav Sharma",
+    "email": "aarav.sharma@example.com",
+    "mobile": "9876500001",
+    "academicYear": "2026-27",
+    "feesStatus": "PAID",
+    "amount": 45000,
+    "applicationStatus": "CONFIRMED"
+  },
+  {
+    "prn": "PRN2026002",
+    "uid": "U1002",
+    "name": "Diya Patel",
+    "email": "diya.patel@example.com",
+    "mobile": "9876500002",
+    "academicYear": "2026-27",
+    "feesStatus": "PENDING",
+    "amount": 45000,
+    "applicationStatus": "SUBMITTED"
+  },
+  {
+    "prn": "PRN2026003",
+    "uid": "U1003",
+    "name": "Kabir Singh",
+    "email": "kabir.singh@example.com",
+    "mobile": "9876500003",
+    "academicYear": "2026-27",
+    "feesStatus": "PARTIAL",
+    "amount": 20000,
+    "applicationStatus": "SUBMITTED"
+  },
+  {
+    "prn": "PRN2025014",
+    "uid": "U0914",
+    "name": "Ananya Rao",
+    "email": "ananya.rao@example.com",
+    "mobile": "9876500014",
+    "academicYear": "2025-26",
+    "feesStatus": "PAID",
+    "amount": 42000,
+    "applicationStatus": "CONFIRMED"
+  }
+]

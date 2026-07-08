@@ -1,0 +1,36 @@
+{
+  "service": "demo-admission-service",
+  "language": "node",
+  "rootDir": "/mnt/c/Users/info/demo-admission-service",
+  "database": "admissions",
+  "dependencies": [
+    {
+      "endpoint": "GET /applications/:prn",
+      "handler": "src/queries.js:getApplicationByPrn",
+      "table": "master_admission_users",
+      "columns": ["prn", "uid", "name", "feesStatus", "academicYear", "email", "mobile", "applicationStatus"],
+      "operation": "read"
+    },
+    {
+      "endpoint": "GET /applications?academicYear=",
+      "handler": "src/queries.js:listApplicationsByYear",
+      "table": "master_admission_users",
+      "columns": ["prn", "name", "academicYear", "applicationStatus"],
+      "operation": "read"
+    },
+    {
+      "endpoint": "GET /applications/:prn/fees",
+      "handler": "src/queries.js:getFeeStatus",
+      "table": "master_admission_users",
+      "columns": ["prn", "feesStatus", "amount"],
+      "operation": "read"
+    },
+    {
+      "endpoint": "POST /applications",
+      "handler": "src/queries.js:createApplication",
+      "table": "master_admission_users",
+      "columns": ["prn", "uid", "name", "email", "mobile", "academicYear", "feesStatus", "applicationStatus"],
+      "operation": "write"
+    }
+  ]
+}
