@@ -9,13 +9,13 @@
 import { all, insert, TABLE } from "./db.js";
 
 // GET /applications/:prn — full application record.
-// SELECT prn, uid, name, feesStatus, academicYear, email, mobile, applicationStatus
+// SELECT prn, uid, name, fee_status, academicYear, email, mobile, applicationStatus
 //   FROM master_admission_users WHERE prn = ?
 export function getApplicationByPrn(prn) {
   const row = all().find((r) => r.prn === prn);
   if (!row) return null;
-  const { uid, name, feesStatus, academicYear, email, mobile, applicationStatus } = row;
-  return { prn: row.prn, uid, name, feesStatus, academicYear, email, mobile, applicationStatus };
+  const { uid, name, fee_status, academicYear, email, mobile, applicationStatus } = row;
+  return { prn: row.prn, uid, name, fee_status, academicYear, email, mobile, applicationStatus };
 }
 
 // GET /applications?academicYear= — list for a given intake year.
@@ -27,18 +27,18 @@ export function listApplicationsByYear(academicYear) {
     .map(({ prn, name, academicYear, applicationStatus }) => ({ prn, name, academicYear, applicationStatus }));
 }
 
-// GET /applications/:prn/fees — fee status only (single high-impact column: feesStatus).
-// SELECT prn, feesStatus, amount FROM master_admission_users WHERE prn = ?
+// GET /applications/:prn/fees — fee status only (single high-impact column: fee_status).
+// SELECT prn, fee_status, amount FROM master_admission_users WHERE prn = ?
 export function getFeeStatus(prn) {
   const row = all().find((r) => r.prn === prn);
   if (!row) return null;
-  const { feesStatus, amount } = row;
-  return { prn: row.prn, feesStatus, amount };
+  const { fee_status, amount } = row;
+  return { prn: row.prn, fee_status, amount };
 }
 
 // POST /applications — create a new application.
 // INSERT INTO master_admission_users
-//   (prn, uid, name, email, mobile, academicYear, feesStatus, applicationStatus) VALUES (...)
+//   (prn, uid, name, email, mobile, academicYear, fee_status, applicationStatus) VALUES (...)
 export function createApplication(body) {
   const row = {
     prn: body.prn,
@@ -47,7 +47,7 @@ export function createApplication(body) {
     email: body.email,
     mobile: body.mobile,
     academicYear: body.academicYear,
-    feesStatus: body.feesStatus ?? "PENDING",
+    fee_status: body.fee_status ?? "PENDING",
     applicationStatus: body.applicationStatus ?? "SUBMITTED",
   };
   return insert(row);
