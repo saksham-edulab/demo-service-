@@ -8,7 +8,7 @@
       "endpoint": "GET /applications/:prn",
       "handler": "src/queries.js:getApplicationByPrn",
       "table": "master_admission_users",
-      "columns": ["prn", "uid", "name", "feesStatus", "academicYear", "email", "mobile", "applicationStatus"],
+      "columns": ["prn", "uid", "name", "fee_status", "academicYear", "email", "mobile", "applicationStatus"],
       "operation": "read"
     },
     {
@@ -22,14 +22,14 @@
       "endpoint": "GET /applications/:prn/fees",
       "handler": "src/queries.js:getFeeStatus",
       "table": "master_admission_users",
-      "columns": ["prn", "feesStatus", "amount"],
+      "columns": ["prn", "fee_status", "amount"],
       "operation": "read"
     },
     {
       "endpoint": "POST /applications",
       "handler": "src/queries.js:createApplication",
       "table": "master_admission_users",
-      "columns": ["prn", "uid", "name", "email", "mobile", "academicYear", "feesStatus", "applicationStatus"],
+      "columns": ["prn", "uid", "name", "email", "mobile", "academicYear", "fee_status", "applicationStatus"],
       "operation": "write"
     }
   ]
