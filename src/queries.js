@@ -9,22 +9,22 @@
 import { all, insert, TABLE } from "./db.js";
 
 // GET /applications/:prn — full application record.
-// SELECT prn, uid, name, feesStatus, academicYear, email, mobile, applicationStatus
+// SELECT prn, uid, name, feesStatus, academic_year, email, mobile, applicationStatus
 //   FROM master_admission_users WHERE prn = ?
 export function getApplicationByPrn(prn) {
   const row = all().find((r) => r.prn === prn);
   if (!row) return null;
-  const { uid, name, feesStatus, academicYear, email, mobile, applicationStatus } = row;
-  return { prn: row.prn, uid, name, feesStatus, academicYear, email, mobile, applicationStatus };
+  const { uid, name, feesStatus, academic_year, email, mobile, applicationStatus } = row;
+  return { prn: row.prn, uid, name, feesStatus, academic_year, email, mobile, applicationStatus };
 }
 
-// GET /applications?academicYear= — list for a given intake year.
-// SELECT prn, name, academicYear, applicationStatus
-//   FROM master_admission_users WHERE academicYear = ?
-export function listApplicationsByYear(academicYear) {
+// GET /applications?academic_year= — list for a given intake year.
+// SELECT prn, name, academic_year, applicationStatus
+//   FROM master_admission_users WHERE academic_year = ?
+export function listApplicationsByYear(academic_year) {
   return all()
-    .filter((r) => r.academicYear === academicYear)
-    .map(({ prn, name, academicYear, applicationStatus }) => ({ prn, name, academicYear, applicationStatus }));
+    .filter((r) => r.academic_year === academic_year)
+    .map(({ prn, name, academic_year, applicationStatus }) => ({ prn, name, academic_year, applicationStatus }));
 }
 
 // GET /applications/:prn/fees — fee status only (single high-impact column: feesStatus).
@@ -38,7 +38,7 @@ export function getFeeStatus(prn) {
 
 // POST /applications — create a new application.
 // INSERT INTO master_admission_users
-//   (prn, uid, name, email, mobile, academicYear, feesStatus, applicationStatus) VALUES (...)
+//   (prn, uid, name, email, mobile, academic_year, feesStatus, applicationStatus) VALUES (...)
 export function createApplication(body) {
   const row = {
     prn: body.prn,
@@ -46,7 +46,7 @@ export function createApplication(body) {
     name: body.name,
     email: body.email,
     mobile: body.mobile,
-    academicYear: body.academicYear,
+    academic_year: body.academic_year,
     feesStatus: body.feesStatus ?? "PENDING",
     applicationStatus: body.applicationStatus ?? "SUBMITTED",
   };

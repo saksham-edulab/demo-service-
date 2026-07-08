@@ -29,7 +29,7 @@ function invoke(fnName, declaredColumns) {
     case "getFeeStatus":
       return fn(sample.prn);
     case "listApplicationsByYear": {
-      const arr = fn(sample.academicYear);
+      const arr = fn(sample.academic_year);
       assert.ok(Array.isArray(arr) && arr.length > 0, `${fnName} should return a non-empty list`);
       return arr[0];
     }
